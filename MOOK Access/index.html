@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>МООК: Базы данных в Microsoft Access</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="navbar">
+    <div class="logo"><div class="access-icon">A</div>МООК // MS Access</div>
+    <nav id="navMenu">
+      <a href="#home">О курсе</a>
+      <a href="#modules">5 Модулей</a>
+      <span id="userProgress" style="color:#34d399; font-size:0.9rem; margin-left:20px; font-weight:600;"></span>
+      <a href="#auth" id="navAuthBtn" style="color:#fb7185; font-weight:700;">Войти / Регистрация</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div>
+      <div class="badge">ОНЛАЙН-КУРС • 5 МОДУЛЕЙ</div>
+      <h1>Базы данных в <span>Microsoft Access</span></h1>
+      <p>Практический курс: теория, лабораторные работы в СУБД и контрольное тестирование с сохранением прогресса в личном кабинете.</p>
+      <div class="btn-group">
+        <button class="btn-primary" id="openModalBtn">Личный кабинет</button>
+        <a href="#modules" class="btn-outline">Перейти к модулям</a>
+      </div>
+    </div>
+
+    <div class="db-window">
+      <div class="db-topbar"><span>Учебный_МООК.accdb</span><span>SQL-запрос</span></div>
+      <div class="db-body">
+        <div class="sql-bar">SELECT * FROM Студенты WHERE Балл >= 85;</div>
+        <table>
+          <thead><tr><th>ID</th><th>Студент</th><th>Группа</th><th>Балл</th></tr></thead>
+          <tbody id="dbTable">
+            <tr data-score="92"><td>01</td><td>Алия Нурланова</td><td>ИС-21</td><td>92</td></tr>
+            <tr data-score="74"><td>02</td><td>Иван Петров</td><td>ИС-21</td><td>74</td></tr>
+            <tr data-score="88"><td>03</td><td>Диас Сериков</td><td>ВТ-22</td><td>88</td></tr>
+          </tbody>
+        </table>
+        <button class="run-query-btn" id="runQueryBtn">▶ Выполнить запрос (Балл ≥ 85)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="modules" id="modules">
+    <div class="section-title">
+      <h2>Программа курса (5 модулей)</h2>
+      <p>Войдите в аккаунт, чтобы ваши ответы в тестах сохранялись</p>
+    </div>
+    <div id="modulesContainer"></div>
+  </section>
+
+  <!-- Модальное окно Входа и Регистрации -->
+  <div class="modal" id="enrollModal">
+    <div class="modal-box">
+      <div style="display:flex; gap:10px; margin-bottom:18px;">
+        <button type="button" class="tab-btn active" id="tabLoginBtn" style="flex:1;">Вход</button>
+        <button type="button" class="tab-btn" id="tabRegBtn" style="flex:1;">Регистрация</button>
+      </div>
+
+      <!-- Форма входа -->
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Электронная почта" required>
+        <input type="password" id="loginPass" placeholder="Пароль" required>
+        <button type="submit" class="btn-primary full-w">Войти в аккаунт</button>
+      </form>
+
+      <!-- Форма регистрации -->
+      <form id="regForm" style="display:none;">
+        <input type="text" id="regName" placeholder="Ваше ФИО (например, Алия Нурланова)" required>
+        <input type="email" id="regEmail" placeholder="Электронная почта" required>
+        <input type="password" id="regPass" placeholder="Придумайте пароль (мин. 4 символа)" minlength="4" required>
+        <button type="submit" class="btn-primary full-w">Создать аккаунт</button>
+      </form>
+
+      <div id="authMsg" style="margin-top:12px; font-size:0.9rem; text-align:center;"></div>
+      <button class="close-btn" id="closeModalBtn">Закрыть</button>
+    </div>
+  </div>
+
+  <footer>© 2026 МООК-платформа • Курс «Базы данных Microsoft Access»</footer>
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
