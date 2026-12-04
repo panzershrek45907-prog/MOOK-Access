@@ -91,7 +91,8 @@ loginForm.onsubmit = (e) => {
 };
 
 // Сохранение прогресса тестов в аккаунт
-document.querySelectorAll('.quiz-options').forEach((group, qIndex) => {
+document.querySelectorAll('.quiz-options').forEach(group => {
+  const qIndex = group.dataset.qindex;
   group.querySelectorAll('.opt-btn').forEach(opt => {
     opt.addEventListener('click', () => {
       const currentUser = JSON.parse(localStorage.getItem('mooc_current_user'));
@@ -111,17 +112,17 @@ document.querySelectorAll('.quiz-options').forEach((group, qIndex) => {
 // Обновление интерфейса под текущего пользователя
 function updateUI() {
   const currentUser = JSON.parse(localStorage.getItem('mooc_current_user'));
-  const allGroups = document.querySelectorAll('.quiz-options');
+  const openBtn = document.getElementById('openModalBtn');
 
   if (currentUser) {
     const solvedCount = Object.keys(currentUser.solved || {}).length;
     navAuthBtn.textContent = `👤 ${currentUser.name} (Выйти)`;
-    document.getElementById('openModalBtn').textContent = `Профиль: ${currentUser.name}`;
-    userProgress.textContent = `Баллы: ${solvedCount} / ${allGroups.length}`;
+    if (openBtn) openBtn.textContent = `Профиль: ${currentUser.name}`;
+    userProgress.textContent = `Баллы: ${solvedCount} / 25`;
 
-    // Подсветка ранее решённых вопросов
-    allGroups.forEach((group, idx) => {
-      if (currentUser.solved && currentUser.solved[idx]) {
+    document.querySelectorAll('.quiz-options').forEach(group => {
+      const qIndex = group.dataset.qindex;
+      if (currentUser.solved && currentUser.solved[qIndex]) {
         const correctBtn = group.querySelector(`.opt-btn[data-idx="${group.dataset.correct}"]`);
         if (correctBtn) correctBtn.classList.add('correct');
         group.nextElementSibling.textContent = '✓ Зачтено в профиле';
@@ -130,12 +131,8 @@ function updateUI() {
     });
   } else {
     navAuthBtn.textContent = 'Войти / Регистрация';
-    document.getElementById('openModalBtn').textContent = 'Личный кабинет';
+    if (openBtn) openBtn.textContent = 'Личный кабинет';
     userProgress.textContent = '';
-    allGroups.forEach(group => {
-      group.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
-      group.nextElementSibling.textContent = '';
-    });
   }
 }
 
