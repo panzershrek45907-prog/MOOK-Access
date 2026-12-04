@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Модуль курса — МООК MS Access</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="navbar" class="scrolled">
+    <div class="logo"><div class="access-icon">A</div>МООК // MS Access</div>
+    <nav id="navMenu">
+      <a href="index.html">← Все модули</a>
+      <span id="userProgress" style="color:#34d399; font-size:0.9rem; margin-left:20px; font-weight:600;"></span>
+      <a href="#auth" id="navAuthBtn" style="color:#fb7185; font-weight:700;">Войти / Регистрация</a>
+    </nav>
+  </header>
+
+  <section class="modules" style="padding-top: 120px; min-height: 85vh;">
+    <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <a href="index.html" class="btn-outline" style="padding: 10px 18px; font-size: 0.9rem;">← На главную</a>
+      <div id="moduleNavBtns" style="display: flex; gap: 10px;"></div>
+    </div>
+
+    <!-- Сюда загрузится выбранный модуль -->
+    <div id="singleModuleContainer"></div>
+  </section>
+
+  <!-- Модальное окно Входа и Регистрации -->
+  <div class="modal" id="enrollModal">
+    <div class="modal-box">
+      <div style="display:flex; gap:10px; margin-bottom:18px;">
+        <button type="button" class="tab-btn active" id="tabLoginBtn" style="flex:1;">Вход</button>
+        <button type="button" class="tab-btn" id="tabRegBtn" style="flex:1;">Регистрация</button>
+      </div>
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Электронная почта" required>
+        <input type="password" id="loginPass" placeholder="Пароль" required>
+        <button type="submit" class="btn-primary full-w">Войти в аккаунт</button>
+      </form>
+      <form id="regForm" style="display:none;">
+        <input type="text" id="regName" placeholder="Ваше ФИО" required>
+        <input type="email" id="regEmail" placeholder="Электронная почта" required>
+        <input type="password" id="regPass" placeholder="Пароль (мин. 4 символа)" minlength="4" required>
+        <button type="submit" class="btn-primary full-w">Создать аккаунт</button>
+      </form>
+      <div id="authMsg" style="margin-top:12px; font-size:0.9rem; text-align:center;"></div>
+      <button class="close-btn" id="closeModalBtn">Закрыть</button>
+    </div>
+  </div>
+
+  <footer>© 2026 МООК-платформа • Курс «Базы данных Microsoft Access»</footer>
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
