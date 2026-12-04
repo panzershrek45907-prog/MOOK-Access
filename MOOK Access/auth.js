@@ -39,7 +39,7 @@ function handleAuthClick(e) {
 }
 
 navAuthBtn.onclick = handleAuthClick;
-document.getElementById('openModalBtn').onclick = handleAuthClick;
+if (document.getElementById('openModalBtn')) document.getElementById('openModalBtn').onclick = handleAuthClick;;
 document.getElementById('closeModalBtn').onclick = () => authModal.classList.remove('open');
 
 // Регистрация нового аккаунта
