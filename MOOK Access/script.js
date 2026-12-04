@@ -196,3 +196,117 @@ document.getElementById('openModalBtn').onclick = () => modal.classList.add('ope
 document.getElementById('navEnroll').onclick = (e) => { e.preventDefault(); modal.classList.add('open'); };
 document.getElementById('closeModalBtn').onclick = () => modal.classList.remove('open');
 document.getElementById('enrollForm').onsubmit = (e) => { e.preventDefault(); alert('Вы записаны на курс!'); modal.classList.remove('open'); };
+// 1. Рендер на главной странице (index.html)
+const listContainer = document.getElementById('modulesContainer');
+if (listContainer) {
+  courseModules.forEach((m, i) => {
+    const card = document.createElement('div');
+    card.className = 'module-item';
+    card.innerHTML = `
+      <div class="module-header" style="cursor:default;">
+        <div>
+          <span>${m.num}</span> ${m.title}
+          <div style="font-size:0.85rem; color:#94a3b8; font-weight:400; margin-top:4px;">
+            📖 Лекция • 💻 Практическая работа • ✅ Тест (5 вопросов)
+          </div>
+        </div>
+        <a href="module.html?id=${i}" class="btn-primary" style="padding:10px 20px; text-decoration:none; font-size:0.9rem; white-space:nowrap;">
+          Открыть модуль →
+        </a>
+      </div>
+    `;
+    listContainer.appendChild(card);
+  });
+}
+
+// 2. Рендер отдельной страницы модуля (module.html)
+const singleContainer = document.getElementById('singleModuleContainer');
+if (singleContainer) {
+  const params = new URLSearchParams(window.location.search);
+  const idx = Math.min(Math.max(Number(params.get('id')) || 0, 0), courseModules.length - 1);
+  const m = courseModules[idx];
+  document.title = `${m.num} ${m.title}`;
+
+  const quizHTML = m.quiz.map((item, qIdx) => {
+    const globalQIndex = idx * 5 + qIdx; // Уникальный индекс вопроса для сохранения в профиль
+    return `
+      <div style="margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #1e293b;">
+        <p class="quiz-q"><b>${item.q}</b></p>
+        <div class="quiz-options" data-correct="${item.ans}" data-qindex="${globalQIndex}">
+          ${item.opts.map((opt, oIdx) => `<button class="opt-btn" data-idx="${oIdx}">${opt}</button>`).join('')}
+        </div>
+        <div class="quiz-result"></div>
+      </div>
+    `;
+  }).join('');
+
+  singleContainer.innerHTML = `
+    <div class="module-item active">
+      <div class="module-header" style="cursor:default; border-bottom:1px solid #1e293b;">
+        <div><span>${m.num}</span> ${m.title}</div>
+      </div>
+      <div class="module-body" style="display:block;">
+        <div class="tabs">
+          <button class="tab-btn active" data-target="t">📖 Теория</button>
+          <button class="tab-btn" data-target="p">💻 Практика</button>
+          <button class="tab-btn" data-target="q">✅ Контрольный тест (5 вопросов)</button>
+        </div>
+        <div class="tab-pane active" id="t"><h4>${m.theoryTitle}</h4><div style="line-height:1.75;">${m.theory}</div></div>
+        <div class="tab-pane" id="p"><h4>${m.practiceTitle}</h4><p style="line-height:1.75;">${m.practice}</p></div>
+        <div class="tab-pane" id="q">${quizHTML}</div>
+      </div>
+    </div>
+  `;
+
+  // Кнопки перехода между модулями
+  const navBtns = document.getElementById('moduleNavBtns');
+  if (idx > 0) navBtns.innerHTML += `<a href="module.html?id=${idx - 1}" class="btn-outline" style="padding:10px 16px; font-size:0.9rem;">← Модуль 0${idx}</a>`;
+  if (idx < courseModules.length - 1) navBtns.innerHTML += `<a href="module.html?id=${idx + 1}" class="btn-primary" style="padding:10px 16px; font-size:0.9rem; text-decoration:none;">Модуль 0${idx + 2} →</a>`;
+}
+
+// 3. Общие обработчики (шапка, SQL-демо, вкладки, тесты)
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (nav && !singleContainer) nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+const runBtn = document.getElementById('runQueryBtn');
+if (runBtn) {
+  let filtered = false;
+  runBtn.onclick = function() {
+    filtered = !filtered;
+    document.querySelectorAll('#dbTable tr').forEach(r => {
+      const ok = Number(r.dataset.score) >= 85;
+      r.classList.toggle('highlighted', filtered && ok);
+      r.classList.toggle('filtered-out', filtered && !ok);
+    });
+    this.textContent = filtered ? '↺ Сбросить фильтр' : '▶ Выполнить запрос (Балл ≥ 85)';
+  };
+}
+
+document.querySelectorAll('.tab-btn[data-target]').forEach(btn => {
+  btn.onclick = () => {
+    const body = btn.closest('.module-body');
+    body.querySelectorAll('.tab-btn, .tab-pane').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+    body.querySelector('#' + btn.dataset.target).classList.add('active');
+  };
+});
+
+document.querySelectorAll('.quiz-options').forEach(group => {
+  const res = group.nextElementSibling;
+  group.querySelectorAll('.opt-btn').forEach(opt => {
+    opt.onclick = () => {
+      group.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      if (opt.dataset.idx === group.dataset.correct) {
+        opt.classList.add('correct');
+        res.textContent = '✓ Верно!';
+        res.style.color = '#34d399';
+      } else {
+        opt.classList.add('wrong');
+        res.textContent = '✕ Неверно, попробуйте ещё раз.';
+        res.style.color = '#f87171';
+      }
+    };
+  });
+});
